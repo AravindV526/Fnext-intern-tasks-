@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .calculator {
+            background-color: #000;
+            width: 320px;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+        .display {
+            background-color: #222;
+            color: white;
+            font-size: 2.5em;
+            text-align: right;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            height: 80px;
+            line-height: 80px;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+        button {
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 1.5em;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        button:hover {
+            background-color: #444;
+        }
+        .number {
+            background-color: #666;
+        }
+        .number:hover {
+            background-color: #777;
+        }
+        .operation {
+            background-color: #ff9500;
+        }
+        .operation:hover {
+            background-color: #e68a00;
+        }
+        .equals {
+            background-color: #ff3b30;
+        }
+        .equals:hover {
+            background-color: #e6352b;
+        }
+        .clear {
+            background-color: #a5a5a5;
+            color: black;
+        }
+        .clear:hover {
+            background-color: #b5b5b5;
+        }
+        .zero {
+            grid-column: span 2;
+            width: 130px;
+            border-radius: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <div class="display" id="display">0</div>
+        <div class="buttons">
+            <button class="clear" onclick="clearDisplay()">C</button>
+            <button class="operation" onclick="setOperation('divide')">÷</button>
+            <button class="operation" onclick="setOperation('multiply')">×</button>
+            <button class="operation" onclick="setOperation('subtract')">−</button>
+            <button class="number" onclick="appendNumber('7')">7</button>
+            <button class="number" onclick="appendNumber('8')">8</button>
+            <button class="number" onclick="appendNumber('9')">9</button>
+            <button class="operation" onclick="setOperation('add')">+</button>
+            <button class="number" onclick="appendNumber('4')">4</button>
+            <button class="number" onclick="appendNumber('5')">5</button>
+            <button class="number" onclick="appendNumber('6')">6</button>
+            <button class="equals" onclick="calculate()">=</button>
+            <button class="number" onclick="appendNumber('1')">1</button>
+            <button class="number" onclick="appendNumber('2')">2</button>
+            <button class="number" onclick="appendNumber('3')">3</button>
+            <button class="number zero" onclick="appendNumber('0')">0</button>
+            <button class="number" onclick="appendNumber('.')">.</button>
+        </div>
+    </div>
+    <script>
+        let currentNumber = '0';
+        let previousNumber = '';
+        let operation = '';
+        let displayExpression = '0';
+        let shouldResetDisplay = false;
+
+        const display = document.getElementById('display');
+
+        function updateDisplay() {
+            display.textContent = displayExpression;
+        }
+
+        function clearDisplay() {
+            currentNumber = '0';
+            previousNumber = '';
+            operation = '';
+            displayExpression = '0';
+            shouldResetDisplay = false;
+            updateDisplay();
+        }
+
+        function appendNumber(number) {
+            if (shouldResetDisplay) {
+                currentNumber = '0';
+                displayExpression = '0';
+                shouldResetDisplay = false;
+            }
+            if (number === '.' && currentNumber.includes('.')) return;
+            if (currentNumber === '0' && number !== '.') {
+                currentNumber = number;
+                displayExpression = displayExpression === '0' ? number : displayExpression + number;
+            } else {
+                currentNumber += number;
+                displayExpression += number;
+            }
+            updateDisplay();
+        }
+
+        function setOperation(op) {
+            if (currentNumber === '' || currentNumber === '0') return;
+
+            if (previousNumber !== '') {
+                calculate();
+            }
+
+            operation = op;
+            previousNumber = currentNumber;
+            displayExpression += ` ${getOperationSymbol(op)} `;
+            currentNumber = '';
+            shouldResetDisplay = false;
+            updateDisplay();
+        }
+
+        function getOperationSymbol(op) {
+            switch (op) {
+                case 'add': return '+';
+                case 'subtract': return '−';
+                case 'multiply': return '×';
+                case 'divide': return '÷';
+                default: return '';
+            }
+        }
+
+        function calculate() {
+            if (previousNumber === '' || currentNumber === '' || operation === '') return;
+
+            const num1 = parseFloat(previousNumber);
+            const num2 = parseFloat(currentNumber);
+            let result;
+
+            switch (operation) {
+                case 'add':
+                    result = num1 + num2;
+                    break;
+                case 'subtract':
+                    result = num1 - num2;
+                    break;
+                case 'multiply':
+                    result = num1 * num2;
+                    break;
+                case 'divide':
+                    if (num2 === 0) {
+                        displayExpression = 'Error';
+                        updateDisplay();
+                        currentNumber = '0';
+                        previousNumber = '';
+                        operation = '';
+                        shouldResetDisplay = true;
+                        return;
+                    }
+                    result = num1 / num2;
+                    break;
+                default:
+                    return;
+            }
+
+            currentNumber = result.toString();
+            previousNumber = '';
+            operation = '';
+            displayExpression = currentNumber;
+            shouldResetDisplay = true;
+            updateDisplay();
+        }
+    </script>
+</body>
+</html>

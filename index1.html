@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Landing Page</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        header {
+            background: linear-gradient(90deg, #1a73e8, #34aadc);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        header p {
+            font-size: 1.2em;
+        }
+        .product-description {
+            padding: 50px 20px;
+            text-align: center;
+            background-color: white;
+        }
+        .product-description h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: #1a73e8;
+        }
+        .product-description p {
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+            color: #666;
+        }
+        .features {
+            padding: 50px 20px;
+            background-color: #f9f9f9;
+            text-align: center;
+        }
+        .features h2 {
+            font-size: 2em;
+            margin-bottom: 30px;
+            color: #1a73e8;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .feature {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+        .feature h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .feature p {
+            color: #666;
+        }
+        .products {
+            padding: 50px 20px;
+            background-color: white;
+            text-align: center;
+        }
+        .products h2 {
+            font-size: 2em;
+            margin-bottom: 30px;
+            color: #1a73e8;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .product {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        .product:hover {
+            transform: translateY(-5px);
+        }
+        .product img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        .product h3 {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .product p {
+            font-size: 1em;
+            color: #e91e63;
+            font-weight: bold;
+        }
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+        footer p {
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Welcome to Our Product</h1>
+        <p>Discover the best solution for your needs</p>
+    </header>
+    <section class="product-description">
+        <h2>Our Amazing Product</h2>
+        <p>Our product is designed to simplify your life with cutting-edge technology and user-friendly features. Whether you're a beginner or a pro, we have something for everyone. Experience seamless integration and top-notch performance with every use.</p>
+    </section>
+    <section class="features">
+        <h2>Features</h2>
+        <div class="features-grid">
+            <div class="feature">
+                <h3>Easy to Use</h3>
+                <p>Intuitive design that anyone can master quickly, with minimal learning curve.</p>
+            </div>
+            <div class="feature">
+                <h3>Fast Performance</h3>
+                <p>Optimized for speed and efficiency, ensuring you get the best experience.</p>
+            </div>
+            <div class="feature">
+                <h3>24/7 Support</h3>
+                <p>Our team is here to help anytime you need assistance, day or night.</p>
+            </div>
+        </div>
+    </section>
+    <section class="products">
+        <h2>Our Products</h2>
+        <div class="products-grid">
+            <div class="product">
+                <img src="https://www.beatsbydre.com/content/dam/beats/web/product/headphones/solo4-wireless/pdp/solo4-pdp-p10.jpg.large.2x.jpg">
+                <h3>Wireless Headphones</h3>
+                <p>$59.99</p>
+            </div>
+            <div class="product">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfL36Et0ONOsuFdMwDAaNlGUy9NJmSV8bz_w&s">
+                <h3>Smartwatch</h3>
+                <p>$129.99</p>
+            </div>
+            <div class="product">
+                <img src="https://www.moft.us/cdn/shop/articles/diy-laptop-stand_4055ee5b-7499-4578-81dd-563efb221313.jpg?v=1720799875">
+                <h3>Laptop Stand</h3>
+                <p>$29.99</p>
+            </div>
+            <div class="product">
+                <img src="https://s.yimg.com/ny/api/res/1.2/mld2RhFEQG9N.E1wIqqohw--/YXBwaWQ9aGlnaGxhbmRlcjt3PTY0MDtoPTM2MA--/https://s.yimg.com/os/creatr-uploaded-images/2024-12/6c526530-bd2a-11ef-bdef-b667f2d4d042">
+                <h3>Bluetooth Speaker</h3>
+                <p>$39.99</p>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <p>© 2025 Fnext Solutions. All rights reserved.</p>
+    </footer>
+</body>
+</html>

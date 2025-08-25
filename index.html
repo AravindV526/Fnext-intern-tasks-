@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Personal Profile Page</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4, #a1c4fd, #c2e9fb);
+            background-size: 400% 400%;
+            animation: gradientAnimation 15s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            width: 90%;
+            max-width: 700px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .container:hover {
+            transform: scale(1.02);
+        }
+
+        .form-section, .display-section {
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .form-section {
+            display: block;
+            background-color: #f0f8ff;
+            border: 2px solid #a1c4fd;
+        }
+
+        .display-section {
+            display: none;
+            background-color: #fff5f5;
+            border: 2px solid #ff9a9e;
+        }
+
+        .profile-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 4px solid #ff6f91;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-image:hover {
+            transform: rotate(5deg) scale(1.1);
+        }
+
+        h1 {
+            color: #ff4081;
+            margin-bottom: 15px;
+            font-size: 2em;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        h3 {
+            color: #3f51b5;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        p, ul {
+            color: #555;
+            line-height: 1.8;
+            font-size: 1.1em;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        ul li {
+            margin: 10px 0;
+            background-color: #e1bee7;
+            padding: 8px;
+            border-radius: 5px;
+            color: #4a148c;
+            transition: background-color 0.3s ease;
+        }
+
+        ul li:hover {
+            background-color: #ce93d8;
+        }
+
+        .contact a {
+            color: #0288d1;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .contact a:hover {
+            color: #01579b;
+            text-decoration: underline;
+        }
+
+        input, textarea, button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .name-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        .name-group input {
+            width: 50%;
+            background-color: #e3f2fd;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            box-shadow: 0 0 8px rgba(255, 64, 129, 0.5);
+            background-color: #fff;
+        }
+
+        textarea {
+            height: 100px;
+            resize: none;
+            background-color: #e3f2fd;
+        }
+
+        button {
+            background: linear-gradient(45deg, #ff4081, #f50057);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1em;
+            padding: 12px;
+            border-radius: 25px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: linear-gradient(45deg, #f50057, #ff4081);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            color: #d81b60;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .error {
+            color: #f44336;
+            font-size: 0.9em;
+            margin-top: 5px;
+            display: none;
+            background-color: #ffebee;
+            padding: 5px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Form Section for Input -->
+        <div class="form-section" id="formSection">
+            <h1>Enter Your Profile Details</h1>
+            <form id="profileForm">
+                <div class="name-group">
+                    <div>
+                        <label for="firstName">First Name:</label>
+                        <input type="text" id="firstName" name="firstName" placeholder="Enter your first name" required>
+                    </div>
+                    <div>
+                        <label for="lastName">Last Name:</label>
+                        <input type="text" id="lastName" name="lastName" placeholder="Enter your last name" required>
+                    </div>
+                </div>
+
+                <label for="bio">Short Bio (less than 5000 words):</label>
+                <textarea id="bio" name="bio" placeholder="Tell us about yourself" required oninput="validateBio()"></textarea>
+                <div id="bioError" class="error">Bio must be less than 5000 words.</div>
+
+                <label for="hobbies">Hobbies (one per line):</label>
+                <textarea id="hobbies" name="hobbies" placeholder="List your hobbies, one per line" required></textarea>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+                <label for="phone">Phone:</label>
+                <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+
+                <label for="linkedin">LinkedIn URL:</label>
+                <input type="url" id="linkedin" name="linkedin" placeholder="Enter your LinkedIn URL" required>
+
+                <label for="profilePhoto">Profile Photo:</label>
+                <input type="file" id="profilePhoto" name="profilePhoto" accept="image/*" required>
+
+                <button type="button" onclick="submitProfile()">Submit</button>
+            </form>
+        </div>
+
+        <!-- Display Section for Submitted Details -->
+        <div class="display-section" id="displaySection">
+            <h1 id="displayName"></h1>
+            <img id="displayPhoto" class="profile-image" src="" alt="Profile Photo">
+            <div class="section">
+                <h3>About Me</h3>
+                <p id="displayBio"></p>
+            </div>
+            <div class="section">
+                <h3>Hobbies</h3>
+                <ul id="displayHobbies"></ul>
+            </div>
+            <div class="section contact">
+                <h3>Contact Info</h3>
+                <p>Email: <a id="displayEmail" href=""></a></p>
+                <p>Phone: <span id="displayPhone"></span></p>
+                <p>LinkedIn: <a id="displayLinkedIn" href=""></a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function validateBio() {
+            const bio = document.getElementById('bio').value;
+            const words = bio.trim().split(/\s+/).filter(word => word.length > 0);
+            const bioError = document.getElementById('bioError');
+            const submitButton = document.querySelector('button[type="button"]');
+
+            if (words.length >= 5000) {
+                bioError.style.display = 'block';
+                submitButton.disabled = true;
+            } else {
+                bioError.style.display = 'none';
+                submitButton.disabled = false;
+            }
+        }
+
+        function submitProfile() {
+            try {
+                console.log("submitProfile function called");
+
+                // Get form values
+                const firstName = document.getElementById('firstName').value;
+                const lastName = document.getElementById('lastName').value;
+                const fullName = `${firstName} ${lastName}`;
+                const bio = document.getElementById('bio').value;
+                const hobbies = document.getElementById('hobbies').value.split('\n').filter(hobby => hobby.trim() !== '');
+                const email = document.getElementById('email').value;
+                const phone = document.getElementById('phone').value;
+                const linkedin = document.getElementById('linkedin').value;
+                const photoInput = document.getElementById('profilePhoto');
+                const photoFile = photoInput.files[0];
+
+                console.log("Form values retrieved:", { firstName, lastName, bio, hobbies, email, phone, linkedin, photoFile });
+
+                // Validate bio word count
+                const words = bio.trim().split(/\s+/).filter(word => word.length > 0);
+                if (words.length >= 5000) {
+                    alert('Bio must be less than 5000 words.');
+                    return;
+                }
+
+                // Get display elements
+                const displayName = document.getElementById('displayName');
+                const displayBio = document.getElementById('displayBio');
+                const displayHobbies = document.getElementById('displayHobbies');
+                const displayEmail = document.getElementById('displayEmail');
+                const displayPhone = document.getElementById('displayPhone');
+                const displayLinkedIn = document.getElementById('displayLinkedIn');
+                const displayPhoto = document.getElementById('displayPhoto');
+
+                // Update display section
+                displayName.textContent = fullName;
+                displayBio.textContent = bio;
+
+                displayHobbies.innerHTML = ''; // Clear previous hobbies
+                hobbies.forEach(hobby => {
+                    const li = document.createElement('li');
+                    li.textContent = hobby;
+                    displayHobbies.appendChild(li);
+                });
+
+                displayEmail.textContent = email;
+                displayEmail.href = `mailto:${email}`;
+                displayPhone.textContent = phone;
+                displayLinkedIn.textContent = linkedin;
+                displayLinkedIn.href = linkedin;
+
+                console.log("Display section updated with text values");
+
+                // Handle photo upload
+                if (photoFile) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        displayPhoto.src = e.target.result;
+                        console.log("Photo loaded successfully");
+                    };
+                    reader.onerror = function(e) {
+                        console.error("Error loading photo:", e);
+                        displayPhoto.src = 'https://via.placeholder.com/150'; // Fallback image
+                    };
+                    reader.readAsDataURL(photoFile);
+                } else {
+                    console.warn("No photo file selected, using fallback image");
+                    displayPhoto.src = 'https://via.placeholder.com/150'; // Fallback image
+                }
+
+                // Hide form and show display section
+                const formSection = document.getElementById('formSection');
+                const displaySection = document.getElementById('displaySection');
+                formSection.style.display = 'none';
+                displaySection.style.display = 'block';
+
+                console.log("Form hidden, display section shown");
+            } catch (error) {
+                console.error("Error in submitProfile:", error);
+                alert("An error occurred while submitting the form. Please check the console for details.");
+            }
+        }
+    </script>
+</body>
+</html>
